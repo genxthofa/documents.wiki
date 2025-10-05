@@ -10,26 +10,26 @@
 
 ## Table of Contents
 
-1. Introduction
-2. Understanding the Architectures
-3. Project Structure Options
-4. Naming Conventions
-5. Layer Responsibilities
-6. Domain Model (DDD)
-7. Repository Pattern
-8. Application Services
-9. DTOs & Mapping
-10. Entity Framework Core
-11. Validation
-12. API Controllers
-13. Asynchronous Programming
-14. Exception Handling
-15. Dependency Injection
-16. Logging
-17. Security
-18. Testing
-19. Performance
-20. Code Review Checklist
+1. [Introduction](#introduction)
+2. [Understanding the Architectures](#understanding-the-architectures)
+3. [Project Structure Options](#project-structure-options)
+4. [Naming Conventions](#naming-conventions)
+5. [Layer Responsibilities](#layer-responsibilities)
+6. [Domain Model (DDD)](#domain-model-ddd)
+7. [Repository Pattern](#repository-pattern)
+8. [Application Services](#application-services)
+9. [DTOs & Mapping](#dtos--mapping)
+10. [Entity Framework Core](#entity-framework-core)
+11. [Validation](#validation)
+12. [API Controllers](#api-controllers)
+13. [Asynchronous Programming](#asynchronous-programming)
+14. [Exception Handling](#exception-handling)
+15. [Dependency Injection](#dependency-injection)
+16. [Logging](#logging)
+17. [Security](#security)
+18. [Testing](#testing)
+19. [Performance](#performance)
+20. [Code Review Checklist](#code-review-checklist)
 
 ---
 
