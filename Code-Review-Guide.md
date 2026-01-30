@@ -1323,27 +1323,80 @@ public IEnumerable<Customer> Customers { get; set; } = Enumerable.Empty<Customer
 ```
 
 ---
-
 ## Architecture & Design Patterns
 
-### 1. Clean Architecture Principles
+### 1. Domain-Driven Design (DDD) Layered Architecture
 
 #### Layer Structure
-
 ```
-CompanyName.ProductName.API           (Presentation Layer)
-CompanyName.ProductName.BusinessLogic (Application Layer)
-CompanyName.ProductName.Repository    (Infrastructure Layer)
-CompanyName.ProductName.Models        (Domain Layer)
-CompanyName.ProductName.Common        (Shared Layer)
+CompanyName.ProductName.API
+CompanyName.ProductName.BusinessLogic
+CompanyName.ProductName.Repository
+CompanyName.ProductName.Models
+CompanyName.ProductName.Common
 ```
 
-#### Dependency Rule
+#### Dependency Flow
 
-Dependencies should point inward:
-- Presentation → Application → Domain
-- Infrastructure → Application → Domain
-- Shared can be used by all layers
+Dependencies flow from outer layers to inner layers:
+- **API Layer** → **BusinessLogic Layer**
+- **BusinessLogic Layer** → **Repository Layer**
+- **Repository Layer** → **Models Layer**
+- **Common Layer** can be referenced by all layers
+
+#### Layer Responsibilities
+
+**API Layer:**
+- Controllers and endpoints
+- HTTP request/response handling
+- API routing and versioning
+- Input validation and model binding
+- Authentication and authorization attributes
+
+**BusinessLogic Layer:**
+- Business rules and domain logic
+- Service implementations (IOrderService, ICustomerService)
+- Domain validations
+- Business workflow orchestration
+- Transaction coordination
+
+**Repository Layer:**
+- Data access implementations
+- Entity Framework DbContext
+- Repository pattern implementations
+- Database query execution
+- Extension methods for IQueryable
+- Data persistence logic
+
+**Models Layer:**
+- Value objects
+- DTOs (Data Transfer Objects)
+- Request/Response models
+
+**Common Layer:**
+- Extension methods
+- Utility classes
+- Shared constants
+- Helper functions
+- Common interfaces
+- Cross-cutting concerns
+
+#### DDD Principles Applied
+
+**Repository Pattern with IQueryable:**
+- Repositories expose `IQueryable<T>` via `Get()` method
+- Extension methods provide reusable query compositions
+- Separates query construction from execution
+
+**Dependency Injection:**
+- All dependencies injected via constructors (or primary constructors)
+- Interfaces defined in consuming layer
+- Implementations in lower layers
+
+**Separation of Concerns:**
+- Each layer has a single, well-defined responsibility
+- Business logic stays in BusinessLogic layer
+- Data access stays in Repository layer
 
 ```csharp
 // ✓ CORRECT - API depends on BusinessLogic
